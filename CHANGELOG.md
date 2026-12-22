@@ -2,6 +2,10 @@
 
 Older versions: see the "Changelog" section in [README.md](README.md).
 
+## 1.3.1 — clearer rate-source line
+
+- The rate-source line in the payment dialog now only names CoinGecko; when the backup rate is used, no source name is shown.
+
 ## 1.3.0 — exact amounts, trusted config, pinned releases
 
 Security hardening.

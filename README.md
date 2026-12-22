@@ -1,4 +1,4 @@
-# Kallubi Pay Button · v1.3.0
+# Kallubi Pay Button · v1.3.1
 
 A drop-in **"Pay with BSV"** button for any website. One `<script>` tag, one `<div>`.
 The buyer pays **straight to the merchant's own BSV address**. Kallubi never holds funds:
@@ -17,8 +17,8 @@ legal or tax advice. German guide: [ANLEITUNG-DE.md](ANLEITUNG-DE.md).
 ## Embed
 
 ```html
-<script src="https://pay.kallubi-bsv-explorer.de/v/1.3.0/button.min.js"
-        integrity="sha384-RN5EDUvjdODos1TI96IMyGAIBGUJmvv9CqYa/D4reDQf18iICiRErukOjqPwb4R8"
+<script src="https://pay.kallubi-bsv-explorer.de/v/1.3.1/button.min.js"
+        integrity="sha384-as2gagUlMurRXqi+RCd7yVNNwApiu8yQPb1FjxHtZf059khZIonPEgUCUd4aOl/D"
         crossorigin="anonymous"
         data-allowed-to="1YourOwnBsvAddress..." defer></script>
 
@@ -31,7 +31,7 @@ legal or tax advice. German guide: [ANLEITUNG-DE.md](ANLEITUNG-DE.md).
 
 **Recommended since v1.3.0:**
 
-- Load the **versioned file** `/v/1.3.0/button.min.js` with the `integrity` hash above (Subresource Integrity). That file
+- Load the **versioned file** `/v/1.3.1/button.min.js` with the `integrity` hash above (Subresource Integrity). That file
   never changes; if a single byte differed, the browser would refuse to run it. A new version gets a new path and a new
   hash (see `dist/SRI.json` and the release notes). `crossorigin="anonymous"` is required for the integrity check.
 - `data-allowed-to` on the **script tag** lists the address(es) your buttons may pay to (comma separated). A button whose
@@ -102,7 +102,7 @@ const off = KallubiPay.onPaid((detail, el) => { /* … */ });             // off
 KallubiPay.on('overpaid', (detail, el) => { /* … */ });                  // paid seen late expired dropped overpaid shipping shipping-sent
 KallubiPay.mount(el, { acceptOverpay: false });                          // per-button options, same keys as config()
 KallubiPay.scan();                                                       // mount new buttons (inside data-mount, if set)
-KallubiPay.version;                                                      // "1.3.0"
+KallubiPay.version;                                                      // "1.3.1"
 ```
 
 | key (config / mount / KallubiPayConfig) | meaning |
@@ -353,7 +353,7 @@ confirmed when it is first found, `kallubi:paid` fires right away with `confirme
 For shops without a shop system (e.g. a small merch seller on X) the widget can ask for a delivery address:
 
 ```html
-<script src="https://pay.kallubi-bsv-explorer.de/v/1.3.0/button.min.js" integrity="sha384-RN5EDUvjdODos1TI96IMyGAIBGUJmvv9CqYa/D4reDQf18iICiRErukOjqPwb4R8" crossorigin="anonymous"
+<script src="https://pay.kallubi-bsv-explorer.de/v/1.3.1/button.min.js" integrity="sha384-as2gagUlMurRXqi+RCd7yVNNwApiu8yQPb1FjxHtZf059khZIonPEgUCUd4aOl/D" crossorigin="anonymous"
         data-allowed-to="1…"
         data-shipping-url="https://merch-shop.example/api/orders"
         data-shipping-email="orders@merch-shop.example" defer></script>
@@ -478,7 +478,7 @@ Errors: `400 bad_address|bad_amount|bad_since|bad_match`, `429 rate_limited`, `5
 - No cookies, no localStorage, no analytics, no external fonts or CDNs. QR code is generated locally
   (vendored `qrcode-generator` 1.4.4, MIT). `fetch` uses `credentials:'omit'`, `referrerPolicy:'no-referrer'`.
 - With `data-shipping-url`, the only extra host the widget contacts is that merchant URL (validated: https only, no credentials in the URL).
-- Pin the version with Subresource Integrity (`/v/1.3.0/button.min.js` + `integrity`), see "Embed".
+- Pin the version with Subresource Integrity (`/v/1.3.1/button.min.js` + `integrity`), see "Embed".
 - Shops with a strict CSP must allow `script-src https://pay.kallubi-bsv-explorer.de` and
   `connect-src https://node.kallubi-bsv-explorer.de` plus the fallback API host from `src/button.js` (or the worker URL), plus `https://api.coingecko.com`, the fallback API host and `https://data-api.ecb.europa.eu` when using `data-amount-fiat` or the default EUR confirmation line, and `https://arcade-eu-1.bsvblockchain.tech https://arcade-us-1.bsvblockchain.tech https://arcade.gorillapool.io` for the quick check. No `style-src 'unsafe-inline'` is needed in modern
   browsers: the styles are applied as a constructable stylesheet inside the shadow root (tested with `style-src 'none'`).

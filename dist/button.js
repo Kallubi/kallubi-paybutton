@@ -1,8 +1,9 @@
-/*! Kallubi Pay Button v1.3.0 | Apache-2.0 | https://kallubi-bsv-explorer.de
+/*! Kallubi Pay Button v1.3.1 | Apache-2.0 | https://kallubi-bsv-explorer.de
  *  Non-custodial BSV pay button: the buyer pays straight to the merchant's own address.
  *  No keys, no seeds, no custody, no cookies, no tracking. Optional shipping address (data-shipping) goes only to the merchant.
  *  v1.2.0: optional EUR/USD pricing (data-amount-fiat), order reference (data-order-id), data-expires-min, late-payment flag.
  *  v1.3.0: exact-amount matching, payee allowlist (data-allowed-to), trusted JS config (KallubiPay.config / onPaid),
+ *  v1.3.1: the rate-source line names only CoinGecko (no source name when the backup rate is used).
  *          two agreeing rate sources, 1 MB tx cap with async hashing, no matching without a baseline.
  *  The kallubi:paid event is a UX signal only. A shop must verify every payment on its own server (see verify/).
  *  Bundles qrcode-generator 1.4.4 (MIT, (c) 2009 Kazuhiko Arase). */
@@ -20,7 +21,7 @@
     try { var cs = document.currentScript; return typeof HTMLScriptElement !== 'undefined' && cs instanceof HTMLScriptElement ? cs : null; } catch (e) { return null; }
   })();
 
-  var VERSION = '1.3.0';
+  var VERSION = '1.3.1';
   // Payment detection: Kallubi's own BSV node first. The public fallback is only used where the own node cannot answer
   // (no address index yet, node unreachable, tx not known yet). Amounts are never taken from JSON: every candidate tx is
   // fetched as raw hex, hashed (must equal the txid) and parsed here, so neither source can fake an amount.
@@ -4447,7 +4448,7 @@ var qrcode = function() {
       inv.quote ? el('div', { class: 'fiat', 'data-fiat': (c.fiat.cents / 100).toFixed(2) + ' ' + c.fiat.cur, text: t('fiatPrice', { f: fmtFiat(c.fiat.cents, c.fiat.cur, c.lang) }) }) : null,
       inv.quote ? el('div', { class: 'rate', 'data-rate': String(inv.quote.rate), 'data-rate-ts': String(inv.quote.ts),
         text: t('rateLine', { r: fmtRate(inv.quote.rate, c.fiat.cur, c.lang), t: fmtTime(inv.quote.ts, c.lang) }) + ' \u00b7 ' + t('rateFixed') }) : null,
-      inv.quote ? el('div', { class: 'rate src', 'data-rate-source': inv.quote.source, text: t('rateSrc', { s: srcName(inv.quote) }) }) : null]);
+      inv.quote && inv.quote.source === 'coingecko' ? el('div', { class: 'rate src', 'data-rate-source': inv.quote.source, text: t('rateSrc', { s: srcName(inv.quote) }) }) : null]);
     var ql = el('span', { class: 'ql' }, [logo(42)]);
     var qr = el('div', { class: 'qrwrap', 'data-uri': uri }, [qrSvg(uri, t('qr')), ql]);
     var copyLbl = el('span', { text: t('copy') });
