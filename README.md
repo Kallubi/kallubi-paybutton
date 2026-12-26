@@ -488,7 +488,7 @@ Errors: `400 bad_address|bad_amount|bad_since|bad_match`, `429 rate_limited`, `5
 ```
 dist/button.js        readable bundle (src + vendored QR lib)
 dist/button.min.js    minified  <- hosted as /button.js (always the latest version)
-dist/v/1.3.0/         the same files for the immutable versioned path /v/1.3.0/ (use with integrity)
+dist/v/1.3.1/         the same files for the immutable versioned path /v/1.3.1/ (use with integrity)
 dist/SRI.json         sha384 integrity hashes of the versioned files
 src/button.js         source
 vendor/               qrcode-generator 1.4.4 (MIT, Kazuhiko Arase)

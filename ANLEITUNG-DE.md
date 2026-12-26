@@ -1,6 +1,6 @@
 # Kallubi Pay Button – Anleitung (Deutsch)
 
-Version 1.3.0 · Lizenz Apache-2.0 · [English README](README.md)
+Version 1.3.1 · Lizenz Apache-2.0 · [English README](README.md)
 
 > **Haftungshinweis:** Die Software wird **„wie sie ist“ und ohne jede Gewährleistung** bereitgestellt (Apache-2.0, Abschnitte 7
 > und 8). Die Nutzung erfolgt **auf eigene Verantwortung**. Kallubi hat **nie Zugriff auf Gelder**: Käufer zahlen direkt an die
@@ -17,14 +17,14 @@ Kallubi bekommt kein Geld in die Hand, kennt keine Schlüssel und speichert nich
 ## So sieht der Code für einen Shop aus
 
 ```html
-<script src="https://pay.kallubi-bsv-explorer.de/v/1.3.0/button.min.js"
-        integrity="sha384-RN5EDUvjdODos1TI96IMyGAIBGUJmvv9CqYa/D4reDQf18iICiRErukOjqPwb4R8" crossorigin="anonymous"
+<script src="https://pay.kallubi-bsv-explorer.de/v/1.3.1/button.min.js"
+        integrity="sha384-as2gagUlMurRXqi+RCd7yVNNwApiu8yQPb1FjxHtZf059khZIonPEgUCUd4aOl/D" crossorigin="anonymous"
         data-allowed-to="1DEINE_BSV_ADRESSE" defer></script>
 <div data-kallubi-pay data-to="1DEINE_BSV_ADRESSE" data-amount="0.0005"
      data-label="Basic T-Shirt" data-theme="auto"></div>
 ```
 
-- **Neu in 1.3.0:** Die Datei mit Versionsnummer (`/v/1.3.0/…`) ändert sich nie. `integrity` ist ihr Fingerabdruck: Wäre
+- **Neu in 1.3.0:** Die Datei mit Versionsnummer (`/v/1.3.1/…`) ändert sich nie. `integrity` ist ihr Fingerabdruck: Wäre
   auch nur ein Zeichen anders, lädt der Browser sie nicht. Die alte Adresse `/button.js` funktioniert weiter und liefert
   immer die neueste Version (dann ohne Fingerabdruck).
 - `data-allowed-to` (im `<script>`-Tag) = die BSV-Adresse(n), an die Knöpfe auf dieser Seite zahlen dürfen (mehrere mit Komma).
@@ -57,7 +57,7 @@ Beträge stehen immer mit **Punkt** (z. B. `0.0005 BSV`), genau wie in der Walle
 ## Lieferadresse (optional)
 
 ```html
-<script src="https://pay.kallubi-bsv-explorer.de/v/1.3.0/button.min.js" integrity="sha384-RN5EDUvjdODos1TI96IMyGAIBGUJmvv9CqYa/D4reDQf18iICiRErukOjqPwb4R8" crossorigin="anonymous"
+<script src="https://pay.kallubi-bsv-explorer.de/v/1.3.1/button.min.js" integrity="sha384-as2gagUlMurRXqi+RCd7yVNNwApiu8yQPb1FjxHtZf059khZIonPEgUCUd4aOl/D" crossorigin="anonymous"
         data-allowed-to="1DEINE_BSV_ADRESSE" data-shipping-email="bestellung@shop.example" defer></script>
 <div data-kallubi-pay data-to="1DEINE_BSV_ADRESSE" data-amount="0.0005" data-label="Hoodie" data-merchant="Merch Shop"
      data-shipping="1"></div>
